@@ -1,0 +1,6 @@
+{
+  "name": "Links Oficiais — Página da Criadora",
+  "description": "Página estruturada de links oficiais com acesso rápido aos canais VIP e gratuitos, filtros por categoria e painel de edição para personalizar perfil e endereços.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
