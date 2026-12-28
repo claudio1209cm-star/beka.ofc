@@ -18,7 +18,11 @@ export function ChannelCard({ channel, onConfigure }: ChannelCardProps) {
           alt={channel.title}
           referrerPolicy="no-referrer"
           onError={() => setImageFailed(true)}
-          className="h-full w-full object-cover object-center transition-transform duration-200 ease-out group-hover:scale-[1.02]"
+          className={`h-full w-full object-cover object-center ${
+            channel.disabled
+              ? 'select-none'
+              : 'transition-transform duration-200 ease-out group-hover:scale-[1.02]'
+          }`}
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-neutral-800 px-6 text-center">
@@ -29,6 +33,18 @@ export function ChannelCard({ channel, onConfigure }: ChannelCardProps) {
       )}
     </div>
   );
+
+  if (channel.disabled) {
+    return (
+      <div
+        aria-disabled="true"
+        aria-label={channel.title}
+        className="pointer-events-none block w-full select-none rounded-[14px]"
+      >
+        {inner}
+      </div>
+    );
+  }
 
   const className =
     'group block w-full cursor-pointer rounded-[14px] transition-transform duration-150 ease-out hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';

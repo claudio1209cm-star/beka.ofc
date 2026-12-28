@@ -17,6 +17,7 @@ export interface ChannelLink {
   imageUrl: string;
   url: string;
   visible: boolean;
+  disabled?: boolean;
 }
 
 export interface PageState {
@@ -25,7 +26,7 @@ export interface PageState {
   channels: ChannelLink[];
 }
 
-export const STORAGE_KEY = 'beka-oficial-links-v1';
+export const STORAGE_KEY = 'beka-oficial-links-v2';
 
 export const DEFAULT_PAGE_STATE: PageState = {
   profile: {
@@ -37,7 +38,7 @@ export const DEFAULT_PAGE_STATE: PageState = {
   },
   featuredButton: {
     label: 'PREVIAS GRATIS',
-    url: '',
+    url: 'https://t.me/+cwHvKftEMhgzMTBh',
   },
   channels: [
     {
@@ -51,21 +52,21 @@ export const DEFAULT_PAGE_STATE: PageState = {
       id: 'privacy-vip',
       title: 'Privacy VIP',
       imageUrl: '/assets/aistudio/card1_1227a26f.jpeg',
-      url: '',
+      url: 'https://privacy.com.br/@bekinhamorena77',
       visible: true,
     },
     {
       id: 'privacy-free',
       title: 'Privacy Free',
       imageUrl: '/assets/aistudio/card2_db15f199.jpeg',
-      url: '',
+      url: 'https://privacy.com.br/@bekinhamorena77',
       visible: true,
     },
     {
       id: 'telegram-vip',
       title: 'Telegram VIP',
       imageUrl: '/assets/aistudio/card3_be340211.jpeg',
-      url: '',
+      url: 'https://t.me/Botbekaofc2025_bot',
       visible: true,
     },
     {
@@ -74,6 +75,7 @@ export const DEFAULT_PAGE_STATE: PageState = {
       imageUrl: '/assets/aistudio/card4_60657e84.jpeg',
       url: '',
       visible: true,
+      disabled: true,
     },
   ],
 };
@@ -116,6 +118,7 @@ export function loadPageState(): PageState {
         ...ch,
         visible: typeof ch.visible === 'boolean' ? ch.visible : true,
         url: typeof ch.url === 'string' ? ch.url : '',
+        disabled: Boolean(ch.disabled),
       })),
     };
   } catch {
