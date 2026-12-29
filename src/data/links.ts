@@ -26,7 +26,7 @@ export interface PageState {
   channels: ChannelLink[];
 }
 
-export const STORAGE_KEY = 'beka-oficial-links-v2';
+export const STORAGE_KEY = 'beka-oficial-links-v3';
 
 export const DEFAULT_PAGE_STATE: PageState = {
   profile: {
@@ -45,7 +45,7 @@ export const DEFAULT_PAGE_STATE: PageState = {
       id: 'fatal-fans',
       title: 'Fatal Fans',
       imageUrl: '/assets/aistudio/card0_148eb8ee.jpeg',
-      url: '',
+      url: 'https://fatalfans.com/bekaofc2025',
       visible: true,
     },
     {
